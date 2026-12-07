@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual dashboard of indoor scene-change experiments, model comparisons, and two-visit mapping results.">
+  <title>Indoor Scene Change — Results</title>
+  <style>
+    :root { color-scheme: light; --ink:#17212b; --muted:#526170; --line:#d9e1e8; --paper:#f6f8fa; --card:#fff; --blue:#1769aa; --green:#087f5b; --amber:#8a5b00; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif }
+    a { color:var(--blue) }
+    header { padding:3rem max(1.2rem,calc((100vw - 1180px)/2)); background:#10263b; color:#fff }
+    header p { max-width:760px; color:#d0dce7 }
+    h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.08; margin:.35rem 0 1rem }
+    h2 { margin:0 0 .6rem; font-size:1.7rem }
+    h3 { margin:.1rem 0 .5rem; font-size:1.12rem }
+    .eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.78rem; font-weight:700; color:#9dc8ee }
+    .toplinks { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.3rem }
+    .toplinks a { color:#fff; text-decoration:none; border:1px solid #6d8295; padding:.45rem .75rem; border-radius:999px }
+    nav { position:sticky; top:0; z-index:5; display:flex; gap:.25rem; overflow-x:auto; padding:.65rem max(1rem,calc((100vw - 1180px)/2)); background:#fff; border-bottom:1px solid var(--line); white-space:nowrap }
+    nav a { color:var(--ink); text-decoration:none; padding:.4rem .65rem; border-radius:.4rem; font-size:.92rem }
+    nav a:hover { background:#eaf2f8 }
+    main { max-width:1180px; margin:auto; padding:2rem 1.2rem 4rem }
+    section { scroll-margin-top:4.8rem; margin:0 0 3rem }
+    .intro { color:var(--muted); max-width:850px; margin:.3rem 0 1.2rem }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1.2rem 0 }
+    .card { padding:1rem 1.1rem; background:var(--card); border:1px solid var(--line); border-radius:.75rem; box-shadow:0 2px 7px #10263b0a }
+    .stat { font-size:1.75rem; font-weight:750; line-height:1.2 }
+    .label { color:var(--muted); font-size:.9rem }
+    .note { border-left:4px solid #e2a934; background:#fff8e6; padding:.8rem 1rem; border-radius:.3rem; color:#4b3a16 }
+    .good { border-color:#22a579; background:#eaf8f2; color:#174b39 }
+    .table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:.7rem; margin:1rem 0 }
+    table { border-collapse:collapse; width:100%; min-width:650px }
+    th,td { text-align:left; padding:.7rem .8rem; border-bottom:1px solid var(--line); vertical-align:top }
+    th { background:#edf3f7; font-size:.9rem }
+    tr:last-child td { border-bottom:0 }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:1rem; margin-top:1rem }
+    figure { margin:0; padding:.65rem; background:#fff; border:1px solid var(--line); border-radius:.7rem; overflow:hidden }
+    figure img { width:100%; height:auto; max-height:560px; object-fit:contain; display:block; background:#eef2f5; border-radius:.4rem }
+    figure video { width:100%; max-height:560px; display:block; background:#000; border-radius:.4rem }
+    .crop-top-two { width:min(100%,540px); aspect-ratio:1500/2110; overflow:hidden; background:#eef2f5; border-radius:.4rem }
+    .crop-top-two img { width:100%; max-height:none; display:block }
+    .crop-first-three { width:100%; aspect-ratio:1020/520; overflow:hidden; background:#eef2f5; border-radius:.4rem }
+    .crop-first-three img { width:200%; max-width:none; max-height:none; display:block }
+    figcaption { padding:.65rem .25rem .15rem; color:var(--muted); font-size:.9rem }
+    figure a { display:block }
+    .wide { grid-column:1/-1 }
+    .wide img { max-height:760px }
+    details { margin:.7rem 0; padding:.8rem 1rem; background:#fff; border:1px solid var(--line); border-radius:.65rem }
+    summary { cursor:pointer; font-weight:700 }
+    .small { font-size:.88rem; color:var(--muted) }
+    footer { padding:1.6rem max(1.2rem,calc((100vw - 1180px)/2)); background:#10263b; color:#d0dce7 }
+    footer a { color:#a8d6ff }
+    @media(max-width:600px) { header { padding-top:2rem; padding-bottom:2rem } main { padding-top:1.3rem } th,td { padding:.55rem } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Indoor Scene Change<br>Results so far</h1>
+</header>
+<nav aria-label="Page sections">
+  <a href="#summary">Summary</a><a href="#pairwise">Pairwise metrics</a><a href="#architectures">Architectures</a><a href="#lab">Lab examples</a><a href="#videos">Before/after videos</a><a href="#alignment">Alignment</a><a href="#mapping">3D mapping</a>
+</nav>
+<main>
+  <section id="summary">
+    <h2>At a glance</h2>
+    <p class="intro">The strongest measured image-mask result is the audited SceneDiff checkpoint on the official SceneDiff test split. In the fresh attention-module study, the four-head token bottleneck led the tested SceneDiff-only validation runs. The 3D stage is still a prototype that proposes candidate changes.</p>
+    <div class="cards">
+      <div class="card"><div class="stat">0.3687</div><div class="label">SceneDiff official-test F1 · audited expanded checkpoint</div></div>
+      <div class="card"><div class="stat">0.4863</div><div class="label">Best fresh interaction-module validation F1 · 4-head token bottleneck</div></div>
+      <div class="card"><div class="stat">2,006 / 126</div><div class="label">SceneDiff train / internal validation image pairs</div></div>
+      <div class="card"><div class="stat">32 / 81</div><div class="label">Old-side / new-side candidate points in the dense mapping run</div></div>
+    </div>
+    <div class="note">F1 values belong to different protocols and splits; compare them only within the stated experiment. Lab stills are a tiny qualitative/diagnostic set. The 3D candidate points are not confirmed map edits.</div>
+  </section>
+
+  <section id="pairwise">
+    <h2>Pairwise change detection</h2>
+    <p class="intro">The detector compares a reference and query image and predicts a pixel-level change mask. All SceneDiff fine-tuning kept DINOv2 frozen; the audited RSCD fine-tune updated cross-attention, while the scratch architecture study trained new interaction modules and a new mask decoder over frozen DINOv2 features.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Experiment</th><th>Data / setup</th><th>Validation F1</th><th>Test F1</th><th>Selected operating point</th></tr></thead>
+      <tbody>
+        <tr><td>CMU pretrained baseline</td><td>SceneDiff-derived pairs; 336 × 336</td><td>—</td><td>0.2308</td><td>Threshold 0.99</td></tr>
+        <tr><td>Initial SceneDiff run</td><td>224 × 224</td><td>0.3301</td><td>0.2912</td><td>Threshold 0.20</td></tr>
+        <tr><td>Controlled SceneDiff run</td><td>336 × 336</td><td>0.3667</td><td>0.3313</td><td>Threshold 0.23</td></tr>
+        <tr><td><strong>Audited expanded run</strong></td><td>2,006 train / 126 validation; 336 × 336</td><td><strong>0.4286</strong></td><td><strong>0.3687</strong></td><td>Epoch 9; threshold 0.17</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Audited test IoU was 0.2260; precision 0.3949 and recall 0.3458. The 224 vs 336 result is a controlled resolution comparison. Audit filtering and expanded training data were part of a later separate run.</p>
+    <details><summary>Additional training comparisons</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Training setup</th><th>Reported evaluation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>SceneDiff fine-tune from ChangeSim checkpoint</td><td>SceneDiff official test</td><td>F1 0.3310 / IoU 0.1983</td></tr>
+          <tr><td>ChangeSim multi-sequence fine-tune</td><td>ChangeSim Warehouse 4 validation</td><td>F1 0.3274 at threshold 0.20</td></tr>
+          <tr><td>ChangeSim multi-sequence fine-tune</td><td>Held-out Warehouse 5 sequence</td><td>F1 0.2428 / IoU 0.1382</td></tr>
+          <tr><td>Single-sequence ChangeSim fine-tune</td><td>Held-out Warehouse 5 sequence</td><td>F1 0.1857 / IoU 0.1024</td></tr>
+          <tr><td>Original CMU baseline</td><td>Held-out Warehouse 5 sequence</td><td>F1 0.1237 / IoU 0.0660</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">The ChangeSim results are separate from SceneDiff and are not directly comparable to its test scores.</p>
+    </details>
+  </section>
+
+  <section id="architectures">
+    <h2>Fresh attention architecture comparison</h2>
+    <p class="intro">Each model used frozen pretrained DINOv2 ViT-S/14; the interaction block and mask decoder were initialized and trained from scratch. These are one-seed results on the same small internal validation set, so treat the leading result as a promising signal rather than a settled ranking.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Interaction design</th><th>SceneDiff-only validation F1</th><th>SceneDiff + ChangeSim macro F1</th></tr></thead>
+      <tbody>
+        <tr><td>Global one-head cross-attention</td><td>0.3755</td><td>0.3586</td></tr>
+        <tr><td>Global four-head cross-attention</td><td>0.3813</td><td>0.3782</td></tr>
+        <tr><td>Four-head attention with no-match token</td><td>0.3872</td><td>0.3589</td></tr>
+        <tr><td>Global-plus-local four-head attention</td><td>0.3690</td><td>0.3666</td></tr>
+        <tr><td><strong>Four-head token-bottleneck Transformer</strong></td><td><strong>0.4863</strong></td><td><strong>0.3970</strong></td></tr>
+        <tr><td>Local correlation volume</td><td>0.3921</td><td>0.3712*</td></tr>
+        <tr><td>Deformable four-head attention</td><td>0.4115</td><td>0.3832*</td></tr>
+        <tr><td>Multi-scale four-head attention</td><td>0.3555</td><td>0.3368*</td></tr>
+        <tr><td>Explicit feature difference</td><td>0.4835</td><td>0.4384*</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">*Only mixed macro F1 was recorded for these rows; domain-specific scores are unavailable. Macro F1 averages SceneDiff and ChangeSim validation and should not be compared to SceneDiff-only F1.</p>
+  </section>
+
+  <section id="lab">
+    <h2>Lab pair outputs</h2>
+    <p class="intro">The comparison sheets show the two supplied lab pairs (added box and added mannequin) with coarse reference masks and predictions from the tested models. These images help diagnose false positives and missed regions, but two pairs cannot establish generalization.</p>
+    <div class="gallery">
+      <figure class="wide"><a href="visual_results/lab_pair_tests/multi_model_pair_comparison_2026-12-04/summaries/pair1_contact_sheet.jpg"><img loading="lazy" src="visual_results/lab_pair_tests/multi_model_pair_comparison_2026-12-04/summaries/pair1_contact_sheet.jpg" alt="Model comparison contact sheet for lab pair 1, boxes"></a><figcaption>Lab pair 1 — boxes: model outputs and reference-mask comparison. Click to open full size.</figcaption></figure>
+      <figure class="wide"><a href="visual_results/lab_pair_tests/multi_model_pair_comparison_2026-12-04/summaries/pair2_contact_sheet.jpg"><img loading="lazy" src="visual_results/lab_pair_tests/multi_model_pair_comparison_2026-12-04/summaries/pair2_contact_sheet.jpg" alt="Model comparison contact sheet for lab pair 2, mannequin"></a><figcaption>Lab pair 2 — mannequin: model outputs and reference-mask comparison. Click to open full size.</figcaption></figure>
+      <figure class="wide"><div class="crop-first-three"><img loading="lazy" src="visual_results/lab_pair_tests/scenediff_expanded_336_letterbox/lab_still_pair_comparison.jpg" alt="Lab pair comparison showing reference, query, and ground truth columns"></div><figcaption>Lab still pairs: reference, query, and ground-truth columns only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Before and after visits</h2>
+    <p class="intro">The two lab recordings used in the dense multi-view mapping run. Play them here to review the old and new scene visits.</p>
+    <div class="gallery">
+      <figure>
+        <video controls preload="metadata" playsinline aria-label="Before visit video"><source src="videos/before_visit.mp4?v=2" type="video/mp4">Your browser does not support MP4 video. <a href="videos/before_visit.mp4">Open the before-visit video.</a></video>
+        <figcaption><strong>Before / old visit</strong><br>20261205_154534.mp4 · silent, web-optimized H.264 copy</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" playsinline aria-label="After visit video"><source src="videos/after_visit.mp4?v=2" type="video/mp4">Your browser does not support MP4 video. <a href="videos/after_visit.mp4">Open the after-visit video.</a></video>
+        <figcaption><strong>After / new visit</strong><br>20261205_155128.mp4 · silent, web-optimized H.264 copy</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="alignment">
+    <h2>Pair alignment study</h2>
+    <p class="intro">LoFTR supplies image correspondences; RANSAC estimates a homography from those matches. The homography can align mostly planar views, but parallax and occlusion can leave residual mismatch. In this experiment alignment did not improve validation F1, so it remains an optional preprocessing step rather than a proven model gain.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Evaluation</th><th>Pairs</th><th>Validation F1 before → after alignment</th></tr></thead>
+      <tbody>
+        <tr><td>SceneDiff, global four-head</td><td>2,006 train / 126 validation</td><td>0.3813 → 0.3394</td></tr>
+        <tr><td>SceneDiff, token bottleneck</td><td>2,006 train / 126 validation</td><td>0.4863 → 0.4117</td></tr>
+        <tr><td>Unlabeled lab video</td><td>7 of 13 pairs aligned/accepted</td><td>No ground truth; no accuracy score</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gallery">
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_01.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_01.jpg" alt="Example aligned frame pair and change prediction"></a><figcaption>Example selected aligned pair with predicted change.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="mapping">
+    <h2>Two-visit 3D mapping prototype</h2>
+    <p class="intro">VGGT reconstructed the sampled old/new visit frames jointly in the dense follow-up. Selected image pairs were compared, masks projected to candidate 3D points, and evidence accumulated across views. This is a prototype result, not a completed map-maintenance system.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Run</th><th>Sampling and matching</th><th>Multi-view outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Initial</td><td>15 old + 20 new frames; 13 selected pairs; joint 35-frame VGGT pass after independent registration failure (61/233 inliers)</td><td>Two-view minimum, 60% vote: 99 old-side / 45 new-side candidates</td></tr>
+        <tr><td>Dense follow-up</td><td>31 old + 40 new sampled; VGGT mapped 17 old + 23 new; LoFTR searched 1,240 cross-visit pairs; 34 pairs supported 30 query views</td><td>0.67 vote: 32 old-side / 81 new-side candidates</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">The point-cloud coordinates are uncalibrated. Red and green points show candidate removals/additions, and include false positives. No candidate has been confirmed as a real map update.</div>
+    <div class="gallery">
+      <figure class="wide"><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/map_change_explained.png"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/map_change_explained.png" alt="Explained overview of candidate 3D map changes"></a><figcaption>Dense run: explained candidate map changes. Old-side red points are possible removals; new-side green points are possible additions.</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/colored_point_cloud_map.png"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/colored_point_cloud_map.png" alt="Colored point cloud from the dense two-visit run"></a><figcaption>Colored VGGT point-cloud view with candidate change points.</figcaption></figure>
+      <figure><div class="crop-top-two"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/named_object_change_predictions.png" alt="Predicted changes around the fan and table"></div><figcaption>Predicted change overlays for the fan and table. The third, two-box panel is omitted.</figcaption></figure>
+    </div>
+    <details><summary>Browse all ten aligned pair previews</summary><div class="gallery">
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_01.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_01.jpg" alt="Aligned pair preview 1"></a><figcaption>Aligned pair 01</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_02.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_02.jpg" alt="Aligned pair preview 2"></a><figcaption>Aligned pair 02</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_03.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_03.jpg" alt="Aligned pair preview 3"></a><figcaption>Aligned pair 03</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_04.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_04.jpg" alt="Aligned pair preview 4"></a><figcaption>Aligned pair 04</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_05.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_05.jpg" alt="Aligned pair preview 5"></a><figcaption>Aligned pair 05</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_06.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_06.jpg" alt="Aligned pair preview 6"></a><figcaption>Aligned pair 06</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_07.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_07.jpg" alt="Aligned pair preview 7"></a><figcaption>Aligned pair 07</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_08.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_08.jpg" alt="Aligned pair preview 8"></a><figcaption>Aligned pair 08</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_09.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_09.jpg" alt="Aligned pair preview 9"></a><figcaption>Aligned pair 09</figcaption></figure>
+      <figure><a href="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_10.jpg"><img loading="lazy" src="visual_results/vggt_mapping/sampling_0p25s/refinement/multiview_results/summaries/aligned_pair_change_previews/aligned_pairs_10.jpg" alt="Aligned pair preview 10"></a><figcaption>Aligned pair 10</figcaption></figure>
+    </div></details>
+  </section>
+
+</main>
+<footer>Offline-friendly results page · Images and report artifacts are linked from this repository.</footer>
+</body>
+</html>
